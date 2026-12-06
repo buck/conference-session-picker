@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!--
+  One-page printable conference schedule. Copy this file, replace the
+  {{PLACEHOLDERS}}, repeat the row patterns as needed, delete what you don't use.
+  Print with headless Chrome (see SKILL.md). It fits one US Letter page with
+  about 6-7 talk rows plus a short questions block. If it spills onto a second
+  page, shorten the "why" lines before shrinking the type.
+-->
+<html lang="en"><head><meta charset="utf-8">
+<title>{{EVENT_NAME}}: My Schedule</title>
+<style>
+@page { size: letter; margin: 0.4in; }   /* A4 users: size: A4; */
+body { font-family: "DejaVu Sans", Helvetica, Arial, sans-serif; font-size: 9.1pt; color: #111; line-height: 1.3; margin: 0; }
+h1 { font-size: 15pt; margin: 0 0 2pt; }
+.sub { font-size: 9pt; color: #444; margin-bottom: 8pt; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-size: 8.5pt; text-transform: uppercase; letter-spacing: .04em; color: #555; border-bottom: 1.5px solid #111; padding: 3pt 5pt; }
+td { vertical-align: top; padding: 3.5pt 5pt; border-bottom: 1px solid #ccc; }
+td.time { white-space: nowrap; font-weight: bold; width: 62pt; }
+td.room { white-space: nowrap; width: 40pt; font-weight: bold; }
+.title { font-weight: bold; }
+.who { color: #333; }
+.why { margin-top: 2pt; }
+.alt { margin-top: 2pt; color: #444; font-size: 8.4pt; }
+.alt b { color: #111; }
+.tag { display: inline-block; font-size: 7.5pt; border: 1px solid #777; border-radius: 3px; padding: 0 3pt; margin-left: 4pt; vertical-align: 1px; }
+tr.break td { background: #f1f1f1; }
+.notes { margin-top: 7pt; font-size: 8.4pt; }
+.notes h2 { font-size: 10pt; margin: 6pt 0 3pt; }
+.notes ol { margin: 0; padding-left: 15pt; }
+</style></head><body>
+
+<h1>{{EVENT_NAME}}: {{DAY_AND_DATE}}</h1>
+<div class="sub">{{VENUE_AND_ADDRESS}} &nbsp;·&nbsp; All times {{TIME_ZONE}} &nbsp;·&nbsp; Main pick first, backup under it</div>
+
+<table>
+<tr><th>Time</th><th>Room</th><th>Session</th></tr>
+
+<!-- Break / keynote / lunch row -->
+<tr class="break"><td class="time">{{TIME}}</td><td class="room">{{ROOM}}</td><td><span class="title">{{WHAT}}</span></td></tr>
+
+<!-- Talk row: pick + why + backup. Use the tag for a deliberate exception
+     to the attendee's stated preferences, e.g. "your one vendor session". -->
+<tr><td class="time">{{START}}–{{END}}</td><td class="room">{{ROOM}}</td><td>
+<span class="title">{{TITLE}}</span> <span class="who">— {{SPEAKERS}}</span> <span class="tag">{{OPTIONAL_TAG}}</span>
+<div class="why">{{WHY_THIS_FITS_THEM: one or two sentences tied to their actual work}}</div>
+<div class="alt"><b>Backup:</b> Rm {{ROOM}} — <i>{{TITLE}}</i> ({{SPEAKERS}}). {{ONE_LINE_REASON}}</div>
+</td></tr>
+
+<!-- Weak-slot row: say so plainly -->
+<tr><td class="time">{{START}}–{{END}}</td><td class="room">—</td><td>
+<span class="title">Weak slot: hallway track</span>
+<div class="why">{{WHY_NOTHING_FITS, and who to go find instead}}</div>
+<div class="alt"><b>If you want a session:</b> Rm {{ROOM}} — <i>{{TITLE}}</i> ({{SPEAKERS}}). {{REASON}}</div>
+</td></tr>
+</table>
+
+<div class="notes">
+<h2>Questions for {{SPEAKER}} ({{TIME}})</h2>
+<ol>
+<li>{{QUESTION}}</li>
+</ol>
+</div>
+</body></html>
