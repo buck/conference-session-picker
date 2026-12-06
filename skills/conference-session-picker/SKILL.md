@@ -106,6 +106,25 @@ Also draft **2–3 questions** for the speaker of the talk the user cares most
 about (and one for any other talk where a sharp question is obvious). Base
 them on the gap between the abstract and what the user has actually built.
 
+**Write them to be asked out loud, to someone who hasn't seen your
+reasoning.** A terse, accurate question can still get a blank look. Each
+question should:
+
+- **Start with a short setup** that anchors it to what the speaker covers
+  ("When VECTOR_SEARCH has a WHERE clause...").
+- **Cover every real option,** especially the newest one. "Before or after?"
+  fails if the interesting answer is "inside the index search, as of the
+  latest release."
+- **End with why it matters**, in a few plain words ("...because filtering
+  afterward can quietly return fewer than the top 10").
+- Use the speaker's own vocabulary, not the user's project jargon.
+
+Example. Weak: *"Does VECTOR_SEARCH filter on WHERE clauses before or after
+the DiskANN search, and how is recall checked?"* Better: *"When VECTOR_SEARCH
+has a WHERE clause, is the filter applied before the DiskANN search, after
+it, or inside it now? I ask because filtering afterward can quietly return
+fewer than the top 10."*
+
 ## 4. Print it
 
 Copy `assets/schedule-template.html`, fill it in, and print to PDF:

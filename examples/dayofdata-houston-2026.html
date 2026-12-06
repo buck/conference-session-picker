@@ -78,6 +78,6 @@ tr.break td { background: #f1f1f1; }
 <li>For dimensionality mismatch: do you mean switching models, or Matryoshka-style truncated embeddings?</li>
 </ol>
 <h2 style="margin-top:7pt">Question for Leonard Lobel (11:20)</h2>
-<ol><li>Does VECTOR_SEARCH filter on WHERE clauses before or after the DiskANN search, and how is recall checked?</li></ol>
+<ol><li>When VECTOR_SEARCH has a WHERE clause, is the filter applied before the DiskANN search, after it, or inside it now? I ask because filtering afterward can quietly return fewer than the top 10.</li></ol>
 </div>
 </body></html>
