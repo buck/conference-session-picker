@@ -52,8 +52,7 @@ npx skills add buck/conference-session-picker
 Or copy `skills/conference-session-picker/` into your agent's skills directory
 (for Claude Code: `~/.claude/skills/`).
 
-Then give your agent a schedule link: *"I'm going to this tomorrow,
-<link>. Plan my day and give me a printed schedule."*
+Then give your agent a schedule link: *"I'm going to this tomorrow: [schedule link]. Plan my day and give me a printed schedule."*
 
 It isn't one shot. Keep chatting to refine it, e.g. *"swap the 2:20
 pick"*, *"I'm leaving at 3"*, *"give me a sharper question for that
