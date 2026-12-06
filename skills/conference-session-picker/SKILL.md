@@ -1,9 +1,9 @@
 ---
-name: conference-planner
+name: conference-session-picker
 description: Turn a conference's session grid into a personal, one-page printable schedule for the user, with one pick per time slot, a backup, the reason each fits them, weak slots called out, and questions to ask speakers. Use when the user shares a conference, meetup-day, SQL Saturday, DevOpsDays, Code Camp or similar schedule link and asks what to attend, to plan their day, to match sessions to their interests, or for a printed schedule. Reads the popup session descriptions too (built-in support for Sessionize-hosted grids).
 ---
 
-# Conference planner
+# Conference session picker
 
 Turn a multi-track conference grid into the schedule *this* user should
 follow. The value is in the matching: you usually know far more about the

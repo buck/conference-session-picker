@@ -33,7 +33,7 @@ from pathlib import Path
 
 from lxml import html as LH
 
-UA = "Mozilla/5.0 (X11; Linux x86_64) conference-planner"
+UA = "Mozilla/5.0 (X11; Linux x86_64) conference-session-picker"
 ID_RE = re.compile(r"sessionize\.com/api/v2/([a-z0-9]+)/view", re.I)
 
 

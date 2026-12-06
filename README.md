@@ -1,4 +1,4 @@
-# conference-planner
+# conference-session-picker
 
 An agent skill that turns a multi-track conference grid into **your**
 schedule: one pick per time slot, a backup, a reason each fits you, weak
@@ -34,10 +34,10 @@ event, to pick talks.
 ## Install
 
 ```bash
-npx skills add buck/conference-planner-skill
+npx skills add buck/conference-session-picker
 ```
 
-Or copy `skills/conference-planner/` into your agent's skills directory
+Or copy `skills/conference-session-picker/` into your agent's skills directory
 (for Claude Code: `~/.claude/skills/`).
 
 Then give your agent a schedule link: *"I'm going to this tomorrow,
@@ -55,7 +55,7 @@ Then give your agent a schedule link: *"I'm going to this tomorrow,
 
 ```bash
 uv run --no-project --with lxml python -I \
-  skills/conference-planner/scripts/sessionize_fetch.py \
+  skills/conference-session-picker/scripts/sessionize_fetch.py \
   "https://example.org/conference/#schedule" ./out
 ```
 
