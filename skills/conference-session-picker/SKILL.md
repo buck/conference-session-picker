@@ -18,7 +18,9 @@ before picking.
 **Sessionize events** (most community conferences; look for
 `sessionize.com/api/v2/<id>/view/...` in the page source, or popups that open
 session/speaker modals). Run the bundled script with a new, empty output
-directory, since the downloads are untrusted:
+directory, since the downloads are untrusted. Name it
+`<Event>-<YYYY-MM-DD>-sessionize/` and put it where the printed schedule
+will be saved (step 4), so a later session can find it:
 
 ```bash
 uv run --no-project --with lxml python -I <skill-dir>/scripts/sessionize_fetch.py \
@@ -153,3 +155,22 @@ the HTML lets the schedule be edited and reprinted.
 Reply with a compact table (time, room, pick, one-line why) and the file
 path. Don't repeat the full descriptions; the user has the conference site
 for that.
+
+## 6. Changing the schedule
+
+The first schedule is a draft. Expect the user to keep refining it in
+conversation: "swap the 2:20 pick", "I'm leaving at 3", "skip that vendor
+entirely", "give me a sharper question for that speaker".
+
+- **Edit, don't redo.** Change the filled-in HTML and run `print_pdf.sh`
+  again. Use the saved `schedule.json`/`schedule.md` for alternatives;
+  fetch again only if the user says the conference changed its schedule
+  (talks swapped, rooms moved), and then say what changed.
+- **New session?** Before starting over, look for an existing
+  `<Event>-<YYYY-MM-DD>-schedule.html` and its `-sessionize/` folder where
+  step 4 saves files. If found, read both and continue from them; ask the
+  event questions again only if the user's goals seem to have changed.
+- **Keep the rules on every revision:** one page (exit status 3 means fix it),
+  a specific "why" for each pick, a backup per slot, and speaker questions
+  written to be asked out loud.
+- After each change, report only what changed, not the whole table again.

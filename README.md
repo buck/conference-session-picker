@@ -55,6 +55,12 @@ Or copy `skills/conference-session-picker/` into your agent's skills directory
 Then give your agent a schedule link: *"I'm going to this tomorrow,
 <link>. Plan my day and give me a printed schedule."*
 
+It isn't one shot. Keep chatting to refine it, e.g. *"swap the 2:20
+pick"*, *"I'm leaving at 3"*, *"give me a sharper question for that
+speaker"*, and the agent edits the page and reprints it without
+fetching the schedule again. In a later session it picks up from the
+saved schedule files rather than starting over.
+
 ## Requirements
 
 - Python 3.10+ with `lxml` (the fetch script declares it; `uv run`
