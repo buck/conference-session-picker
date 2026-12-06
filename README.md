@@ -57,13 +57,29 @@ Then give your agent a schedule link: *"I'm going to this tomorrow,
 
 ## Requirements
 
-- Python 3.10+ with `lxml` (the script declares it; `uv run` installs it
-  automatically)
-- Chrome or Chromium for printing (or pandoc + LaTeX, or weasyprint)
+- Python 3.10+ with `lxml` (the fetch script declares it; `uv run`
+  installs it automatically)
+- Chrome or Chromium for printing, or weasyprint
+- `pdfinfo` and `pdftoppm` (poppler-utils) for the one-page check and the
+  preview picture; printing still works without them
 - `curl` is used as a fallback when Python can't verify HTTPS certificates
   (seen with uv-managed Python on NixOS)
 
-## The Sessionize script on its own
+## How the pieces fit
+
+Two scripts do the mechanical parts. The agent does the picking in between,
+by following `SKILL.md`.
+
+| Step | Done by | Output |
+|---|---|---|
+| 1. Fetch the schedule | `scripts/sessionize_fetch.py` | `schedule.json` and `schedule.md`: the whole conference, every talk and description |
+| 2. Pick talks for you | the agent | a filled-in copy of `assets/schedule-template.html` |
+| 3. Print | `scripts/print_pdf.sh` | your one-page PDF and a PNG preview |
+
+### Fetching a schedule without the skill
+
+The fetch script works on its own. It doesn't pick talks or print
+anything; it gives you the full schedule as data.
 
 ```bash
 uv run --no-project --with lxml python -I \
@@ -75,6 +91,15 @@ Writes `out/schedule.json` and `out/schedule.md`: every grid cell with
 room, local time, UTC start/end, title, speakers and full description. It
 uses Sessionize's public embed feeds (`GridSmart` and `Sessions`, with
 `?under=True`), the same ones the conference's page loads.
+
+### Printing any HTML page to one page
+
+```bash
+skills/conference-session-picker/scripts/print_pdf.sh my-schedule.html
+```
+
+Writes `my-schedule.pdf` and `my-schedule.png` next to it, and exits with
+status 3 if the page runs past one sheet.
 
 ## License
 

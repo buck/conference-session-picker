@@ -127,26 +127,26 @@ fewer than the top 10."*
 
 ## 4. Print it
 
-Copy `assets/schedule-template.html`, fill it in, and print to PDF:
+Copy `assets/schedule-template.html` to
+`<Event>-<YYYY-MM-DD>-schedule.html`, fill it in, and print it with the
+bundled script:
 
 ```bash
-google-chrome --headless=new --disable-gpu --no-pdf-header-footer \
-  --user-data-dir="$(mktemp -d)" \
-  --print-to-pdf="<out>.pdf" "file://<abs path>.html"
+<skill-dir>/scripts/print_pdf.sh <Event>-<YYYY-MM-DD>-schedule.html
 ```
 
-(`chromium`, `google-chrome-stable` or `chrome` may be the binary name.
-Without Chrome, `pandoc` + a LaTeX engine or `weasyprint` work too.)
+It finds Chrome or Chromium (or falls back to weasyprint), writes the PDF
+next to the HTML, reports the page count, and saves a PNG preview of page 1.
 
-**It must fit on one page.** Check with `pdfinfo <out>.pdf | grep Pages`.
-If it spills over, tighten the "why" text first, then margins and type size.
-Render page 1 to PNG (`pdftoppm -r 70 -png -singlefile`) and look at it
-before handing it over.
+**It must fit on one page.** Exit status 3 means it ran over: tighten the
+"why" text first, then margins and type size, and run it again. Look at the
+PNG preview before handing the PDF over. If the script can't run (no Chrome
+or weasyprint), `pandoc` with a LaTeX engine is a last resort.
 
-Name it `<Event>-<YYYY-MM-DD>-schedule.pdf`. Save it where the user's own
+Save the HTML and PDF where the user's own
 instructions say files like this go (a sync folder, the project directory);
-otherwise put it in the current directory and say where it is. Keep the
-filled-in HTML next to it so the schedule can be edited and reprinted.
+otherwise put them in the current directory and say where they are. Keeping
+the HTML lets the schedule be edited and reprinted.
 
 ## 5. Report briefly
 
