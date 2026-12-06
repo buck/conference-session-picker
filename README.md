@@ -10,6 +10,18 @@ bugs you hit last month, the tools you avoid. This skill has the agent
 use that, plus a quick round of questions about what you want from *this*
 event, to pick talks.
 
+## Example
+
+A real run for [Day of Data & AI Houston](https://dayofdata.org/2026-12-05-dayofdata1162/)
+(December 2026, 5 tracks, 29 talks). The attendee builds local AI search
+tools, avoids most Microsoft products but was open to one Microsoft
+session, and cared most about the RAG talk. Personal details are made
+generic here; your own printout names your actual projects.
+
+![One-page schedule: one pick per slot with reasons, backups, a weak slot called out, and speaker questions](examples/dayofdata-houston-2026.png)
+
+[PDF](examples/dayofdata-houston-2026.pdf) · [HTML source](examples/dayofdata-houston-2026.html)
+
 ## What it does
 
 1. **Reads the whole schedule, popup descriptions included.** Titles alone
